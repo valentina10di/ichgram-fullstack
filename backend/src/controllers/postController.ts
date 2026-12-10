@@ -339,6 +339,7 @@ const enrichPostsWithEngagement = async <
   });
 };
 
+
 export const getAllPosts = async (
   req: Request,
   res: Response,
@@ -355,9 +356,50 @@ export const getAllPosts = async (
 
     const { page, limit, skip } = pagination;
     const isRandom = req.query.random === 'true';
-    const total = await Post.countDocuments();
-    const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
+    const feedMode = typeof req.query.feed === 'string' ? req.query.feed.trim() : '';
     const viewerId = resolveOptionalViewerId(req);
+
+    // Получаем список ID тех, на кого подписан текущий пользователь
+    let followingIds: mongoose.Types.ObjectId[] = [];
+    if (viewerId && mongoose.Types.ObjectId.isValid(viewerId)) {
+      const followDocs = await Follow.find({
+        follower: new mongoose.Types.ObjectId(viewerId),
+      })
+        .select('following')
+        .lean<{ following: mongoose.Types.ObjectId }[]>();
+
+      followingIds = followDocs.map((doc) => doc.following);
+    }
+
+    // Формируем фильтр для Home (feed=following) и Explore (feed=explore)
+    let filter: Record<string, unknown> = {};
+
+    if (feedMode === 'following') {
+      if (!viewerId || followingIds.length === 0) {
+        res.status(200).json({
+          success: true,
+          posts: [],
+          pagination: {
+            page,
+            limit,
+            total: 0,
+            totalPages: 0,
+            hasMore: false,
+          },
+        });
+        return;
+      }
+      filter = { author: { $in: followingIds } };
+    } else if (feedMode === 'explore' && viewerId && mongoose.Types.ObjectId.isValid(viewerId)) {
+      filter = {
+        author: {
+          $nin: [...followingIds, new mongoose.Types.ObjectId(viewerId)],
+        },
+      };
+    }
+
+    const total = await Post.countDocuments(filter);
+    const totalPages = total > 0 ? Math.ceil(total / limit) : 0;
 
     if (isRandom) {
       const seedResult = resolveSeed(req.query.seed);
@@ -367,7 +409,7 @@ export const getAllPosts = async (
 
       const { seed } = seedResult;
 
-      const allPostsWithAuthor = await Post.find()
+      const allPostsWithAuthor = await Post.find(filter)
         .populate('author', 'username fullName avatar')
         .lean();
 
@@ -395,7 +437,7 @@ export const getAllPosts = async (
       return;
     }
 
-    const posts = await Post.find()
+    const posts = await Post.find(filter)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
@@ -418,6 +460,7 @@ export const getAllPosts = async (
     next(error);
   }
 };
+
 
 export const getUserPosts = async (
   req: Request,

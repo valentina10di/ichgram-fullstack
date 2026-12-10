@@ -167,6 +167,7 @@ export interface PostModalProps {
   currentUserAvatar?: string;
   onClose: () => void;
   onCommentsSync?: (postId: string, nextComments: CommentItemData[]) => void;
+  onCommentCreated?: (postId: string, createdComment: CommentItemData) => void;
   onPostLikeSync?: (
     postId: string,
     nextLikesCount: number,
@@ -186,6 +187,7 @@ export function PostModal({
   currentUserAvatar = "",
   onClose,
   onCommentsSync,
+  onCommentCreated,
   onPostLikeSync,
   onPostUpdated,
   onPostDeleted,
@@ -265,6 +267,7 @@ export function PostModal({
     isMobile,
     mapCreatedComment: mapCreatedCommentFromRaw,
     onCommentsSync,
+    onCommentCreated,
     onPostLikeSync: handleLikeSyncInternal,
     onError: showToast,
     onCommentAdded: () => setIsEmojiPickerOpen(false),

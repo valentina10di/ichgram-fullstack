@@ -1,7 +1,7 @@
-import { createAsyncThunk } from '@reduxjs/toolkit';
-import { AxiosError } from 'axios';
-import api from '../../services/axios';
-import type { FeedPost, PostMediaType } from '../../components/post/PostCard';
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import { AxiosError } from "axios";
+import api from "../../services/axios";
+import type { FeedPost, PostMediaType } from "../../components/post/PostCard";
 
 interface PopulatedAuthor {
   _id?: string;
@@ -46,8 +46,8 @@ interface ApiErrorResponse {
 function extractAuthorId(rawPost: BackendPost): string | undefined {
   if (rawPost.authorId) return String(rawPost.authorId);
   if (rawPost.userId) return String(rawPost.userId);
-  if (typeof rawPost.author === 'string') return rawPost.author;
-  if (rawPost.author && typeof rawPost.author === 'object') {
+  if (typeof rawPost.author === "string") return rawPost.author;
+  if (rawPost.author && typeof rawPost.author === "object") {
     const rawId = rawPost.author._id ?? rawPost.author.id;
     return rawId ? String(rawId) : undefined;
   }
@@ -60,10 +60,10 @@ function extractFollowingStatus(
   authorId: string | undefined,
   followedUserIds?: Set<string>,
 ): boolean {
-  if (typeof rawPost.isFollowing === 'boolean') {
+  if (typeof rawPost.isFollowing === "boolean") {
     return rawPost.isFollowing;
   }
-  if (typeof populatedAuthor?.isFollowing === 'boolean') {
+  if (typeof populatedAuthor?.isFollowing === "boolean") {
     return populatedAuthor.isFollowing;
   }
   if (authorId && followedUserIds?.has(authorId)) {
@@ -78,7 +78,7 @@ export function mapBackendPostToFeedPost(
   followedUserIds?: Set<string>,
 ): FeedPost {
   const populatedAuthor: PopulatedAuthor | undefined =
-    typeof rawPost.author === 'object' && rawPost.author !== null
+    typeof rawPost.author === "object" && rawPost.author !== null
       ? rawPost.author
       : undefined;
 
@@ -88,25 +88,25 @@ export function mapBackendPostToFeedPost(
     populatedAuthor?.username?.trim() ||
     populatedAuthor?.fullName?.trim() ||
     rawPost.username?.trim() ||
-    'Deleted user';
+    "Deleted user";
 
   const resolvedAvatarUrl =
     populatedAuthor?.avatar?.trim() ||
     rawPost.avatar?.trim() ||
     rawPost.avatarUrl?.trim() ||
-    '';
+    "";
 
   const resolvedMediaValue =
     rawPost.image?.trim() ||
     rawPost.imageUrl?.trim() ||
     rawPost.mediaUrl?.trim() ||
-    '';
+    "";
 
   const resolvedMediaType: PostMediaType =
-    rawPost.mediaType === 'video' ||
+    rawPost.mediaType === "video" ||
     /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(resolvedMediaValue)
-      ? 'video'
-      : 'image';
+      ? "video"
+      : "image";
 
   return {
     id: rawPost.id ?? rawPost._id ?? String(index),
@@ -114,21 +114,21 @@ export function mapBackendPostToFeedPost(
     username: resolvedUsername,
     avatarUrl: resolvedAvatarUrl,
     mediaType: resolvedMediaType,
-    mediaUrl: resolvedMediaType === 'video' ? resolvedMediaValue : undefined,
-    imageUrl: resolvedMediaType === 'image' ? resolvedMediaValue : undefined,
+    mediaUrl: resolvedMediaType === "video" ? resolvedMediaValue : undefined,
+    imageUrl: resolvedMediaType === "image" ? resolvedMediaValue : undefined,
     imageAlt: rawPost.caption || rawPost.title || `Post by ${resolvedUsername}`,
-    caption: rawPost.caption ?? '',
-    timeAgo: rawPost.timeAgo ?? '',
+    caption: rawPost.caption ?? "",
+    timeAgo: rawPost.timeAgo ?? "",
     isFollowing: extractFollowingStatus(
       rawPost,
       populatedAuthor,
       authorId,
       followedUserIds,
     ),
-    likesCount: typeof rawPost.likesCount === 'number' ? rawPost.likesCount : 0,
+    likesCount: typeof rawPost.likesCount === "number" ? rawPost.likesCount : 0,
     isLiked: Boolean(rawPost.isLiked),
     commentsCount:
-      typeof rawPost.commentsCount === 'number' ? rawPost.commentsCount : 0,
+      typeof rawPost.commentsCount === "number" ? rawPost.commentsCount : 0,
   };
 }
 
@@ -136,9 +136,11 @@ export const fetchFeedPosts = createAsyncThunk<
   FeedPost[],
   void,
   { rejectValue: string }
->('posts/fetchFeedPosts', async (_, { rejectWithValue }) => {
+>("posts/fetchFeedPosts", async (_, { rejectWithValue }) => {
   try {
-    const response = await api.get<PostsApiResponse>('/posts');
+    const response = await api.get<PostsApiResponse>("/posts", {
+      params: { feed: "following", limit: 50 },
+    });
     const data = response.data;
 
     const rawPosts: BackendPost[] = Array.isArray(data)
@@ -153,7 +155,7 @@ export const fetchFeedPosts = createAsyncThunk<
   } catch (err) {
     const error = err as AxiosError<ApiErrorResponse>;
     return rejectWithValue(
-      error.response?.data?.message || 'Ошибка при загрузке постов',
+      error.response?.data?.message || "Ошибка при загрузке постов",
     );
   }
 });

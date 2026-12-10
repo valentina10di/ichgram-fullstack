@@ -1,10 +1,11 @@
-import { Request, Response, NextFunction } from 'express';
-import mongoose from 'mongoose';
-import Explore from '../models/Explore.js';
-import Post from '../models/Post.js';
-import Follow from '../models/Follow.js';
-import User from '../models/User.js';
-import { ApiError } from '../errors/ApiError.js';
+import { Request, Response, NextFunction } from "express";
+import mongoose from "mongoose";
+import Explore from "../models/Explore.js";
+import Post from "../models/Post.js";
+import Follow from "../models/Follow.js";
+import User from "../models/User.js";
+import { ApiError } from "../errors/ApiError.js";
+import Notification from "../models/Notification.js";
 
 interface AuthRequest extends Request {
   userId?: string;
@@ -12,9 +13,9 @@ interface AuthRequest extends Request {
 
 const getSingleParam = (value: string | string[] | undefined): string => {
   if (Array.isArray(value)) {
-    return value[0] ?? '';
+    return value[0] ?? "";
   }
-  return typeof value === 'string' ? value.trim() : '';
+  return typeof value === "string" ? value.trim() : "";
 };
 
 const getCurrentUserId = (req: AuthRequest): string | null => {
@@ -22,7 +23,9 @@ const getCurrentUserId = (req: AuthRequest): string | null => {
     user?: { id?: string; _id?: string };
   };
 
-  return reqWithUser.userId || reqWithUser.user?.id || reqWithUser.user?._id || null;
+  return (
+    reqWithUser.userId || reqWithUser.user?.id || reqWithUser.user?._id || null
+  );
 };
 
 const shuffleWithSeed = <T>(items: T[], seedInput: string): T[] => {
@@ -51,24 +54,25 @@ const shuffleWithSeed = <T>(items: T[], seedInput: string): T[] => {
 export const getExploreFeed = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const currentUserId = getCurrentUserId(req);
 
     if (!currentUserId || !mongoose.Types.ObjectId.isValid(currentUserId)) {
-      return next(ApiError.unauthorized('Unauthorized user'));
+      return next(ApiError.unauthorized("Unauthorized user"));
     }
 
     const viewerObjectId = new mongoose.Types.ObjectId(currentUserId);
     const viewerExists = await User.exists({ _id: viewerObjectId });
 
     if (!viewerExists) {
-      return next(ApiError.unauthorized('User not found'));
+      return next(ApiError.unauthorized("User not found"));
     }
 
     const rawPage = Number(req.query.page);
-    const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
+    const page =
+      Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
 
     const rawLimit = Number(req.query.limit);
     const limit =
@@ -77,11 +81,13 @@ export const getExploreFeed = async (
         : 12;
 
     const seed =
-      typeof req.query.seed === 'string' && req.query.seed.trim()
+      typeof req.query.seed === "string" && req.query.seed.trim()
         ? req.query.seed.trim()
         : String(Date.now());
 
-    const follows = await Follow.find({ follower: viewerObjectId }).select('following');
+    const follows = await Follow.find({ follower: viewerObjectId }).select(
+      "following",
+    );
     const followedAuthorIds = follows
       .map((item) => item.following)
       .filter((id): id is mongoose.Types.ObjectId => Boolean(id))
@@ -123,8 +129,8 @@ export const getExploreFeed = async (
               author: p.author,
               image: p.image,
               mediaType: p.mediaType,
-              title: p.title ?? '',
-              caption: p.caption ?? '',
+              title: p.title ?? "",
+              caption: p.caption ?? "",
             },
           },
           upsert: true,
@@ -134,7 +140,10 @@ export const getExploreFeed = async (
       await Explore.bulkWrite(operations);
     }
 
-    const shuffledPosts = shuffleWithSeed(candidatePosts, `${currentUserId}:${seed}`);
+    const shuffledPosts = shuffleWithSeed(
+      candidatePosts,
+      `${currentUserId}:${seed}`,
+    );
     const total = shuffledPosts.length;
     const startIndex = (page - 1) * limit;
     const pageSlice = shuffledPosts.slice(startIndex, startIndex + limit);
@@ -143,27 +152,30 @@ export const getExploreFeed = async (
       new Set(
         pageSlice
           .map((p) => p.author?.toString())
-          .filter((id): id is string => Boolean(id) && mongoose.Types.ObjectId.isValid(id))
-      )
+          .filter(
+            (id): id is string =>
+              Boolean(id) && mongoose.Types.ObjectId.isValid(id),
+          ),
+      ),
     ).map((id) => new mongoose.Types.ObjectId(id));
 
     const authors = await User.find({ _id: { $in: authorIds } })
-      .select('_id username fullName avatar')
+      .select("_id username fullName avatar")
       .lean();
 
-    const authorMap = new Map(
-      authors.map((u) => [u._id.toString(), u])
-    );
+    const authorMap = new Map(authors.map((u) => [u._id.toString(), u]));
 
     const posts = pageSlice.map((p) => {
-      const authorDoc = p.author ? authorMap.get(p.author.toString()) : undefined;
+      const authorDoc = p.author
+        ? authorMap.get(p.author.toString())
+        : undefined;
       return {
         _id: p._id,
         postId: p._id,
         image: p.image,
         mediaType: p.mediaType,
-        title: p.title ?? '',
-        caption: p.caption ?? '',
+        title: p.title ?? "",
+        caption: p.caption ?? "",
         isFollowing: false,
         createdAt: p.createdAt,
         updatedAt: p.updatedAt,
@@ -176,7 +188,7 @@ export const getExploreFeed = async (
             }
           : {
               _id: p.author,
-              username: 'unknown',
+              username: "unknown",
             },
       };
     });
@@ -201,35 +213,37 @@ export const getExploreFeed = async (
 export const getExplorePostById = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const currentUserId = getCurrentUserId(req);
 
     if (!currentUserId || !mongoose.Types.ObjectId.isValid(currentUserId)) {
-      return next(ApiError.unauthorized('Unauthorized user'));
+      return next(ApiError.unauthorized("Unauthorized user"));
     }
 
     const postId = getSingleParam(req.params.postId);
 
     if (!postId || !mongoose.Types.ObjectId.isValid(postId)) {
-      return next(ApiError.badRequest('Invalid post ID'));
+      return next(ApiError.badRequest("Invalid post ID"));
     }
 
     const viewerObjectId = new mongoose.Types.ObjectId(currentUserId);
     const postObjectId = new mongoose.Types.ObjectId(postId);
 
     const post = await Post.findById(postObjectId).populate(
-      'author',
-      'username fullName avatar'
+      "author",
+      "username fullName avatar",
     );
 
     if (!post) {
-      return next(ApiError.notFound('Post not found'));
+      return next(ApiError.notFound("Post not found"));
     }
 
     const authorId =
-      typeof post.author === 'object' && post.author !== null && '_id' in post.author
+      typeof post.author === "object" &&
+      post.author !== null &&
+      "_id" in post.author
         ? post.author._id
         : post.author;
 
@@ -251,31 +265,32 @@ export const getExplorePostById = async (
 export const toggleExploreFollow = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     const currentUserId = getCurrentUserId(req);
 
     if (!currentUserId || !mongoose.Types.ObjectId.isValid(currentUserId)) {
-      return next(ApiError.unauthorized('Unauthorized user'));
+      return next(ApiError.unauthorized("Unauthorized user"));
     }
 
     const targetUserId = getSingleParam(req.params.targetUserId);
 
     if (!targetUserId || !mongoose.Types.ObjectId.isValid(targetUserId)) {
-      return next(ApiError.badRequest('Invalid target user ID'));
+      return next(ApiError.badRequest("Invalid target user ID"));
     }
 
     if (currentUserId === targetUserId) {
-      return next(ApiError.badRequest('Cannot follow yourself'));
+      return next(ApiError.badRequest("Cannot follow yourself"));
     }
 
     const viewerObjectId = new mongoose.Types.ObjectId(currentUserId);
     const targetObjectId = new mongoose.Types.ObjectId(targetUserId);
 
-    const targetUser = await User.findById(targetObjectId).select('_id username');
+    const targetUser =
+      await User.findById(targetObjectId).select("_id username");
     if (!targetUser) {
-      return next(ApiError.notFound('Target user not found'));
+      return next(ApiError.notFound("Target user not found"));
     }
 
     const existingFollow = await Follow.findOne({
@@ -284,14 +299,24 @@ export const toggleExploreFollow = async (
     });
 
     let isFollowing: boolean;
-
     if (existingFollow) {
       await Follow.deleteOne({ _id: existingFollow._id });
+      await Notification.deleteMany({
+        recipient: targetObjectId,
+        sender: viewerObjectId,
+        type: "follow",
+      });
       isFollowing = false;
     } else {
       await Follow.create({
         follower: viewerObjectId,
         following: targetObjectId,
+      });
+      await Notification.create({
+        recipient: targetObjectId,
+        sender: viewerObjectId,
+        type: "follow",
+        read: false,
       });
       await Explore.deleteMany({
         viewer: viewerObjectId,

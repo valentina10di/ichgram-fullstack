@@ -7,6 +7,7 @@ import { ApiError } from '../errors/ApiError.js';
 import { resolveAuthorizedUserId, resolveOptionalViewerId } from '../utils/auth.js';
 import { parseObjectIdParam } from '../utils/params.js';
 import { parsePaginationParams } from '../utils/pagination.js';
+import { getSocketServer } from '../utils/socket.js';
 
 const FOLLOW_DEFAULT_LIMIT = 20;
 const FOLLOW_MAX_LIMIT = 100;
@@ -29,7 +30,7 @@ interface FollowDocWithPopulated {
 const resolveTargetUserId = async (
   params: Request['params']
 ): Promise<{ ok: true; userId: string; userObjectId: mongoose.Types.ObjectId } | { ok: false; error: ApiError }> => {
-  // Проверяем формат ObjectId в параметре маршрута
+  
   const idCheck = parseObjectIdParam(params.userId, 'Invalid user ID format');
   if (!idCheck.ok) {
     return idCheck;
@@ -328,12 +329,22 @@ export const followUser = async (
       { path: 'following', select: 'username fullName avatar' },
     ]);
 
-    await Notification.create({
+    const createdNotification = await Notification.create({
       recipient: followingObjectId,
       sender: followerObjectId,
       type: 'follow',
       read: false,
     });
+
+    const populatedNotification = await createdNotification.populate(
+      'sender',
+      'username fullName avatar'
+    );
+
+    const io = getSocketServer(req);
+    if (io) {
+      io.to(followingId).emit('newNotification', populatedNotification);
+    }
 
     const followersCount = await Follow.countDocuments({ following: followingObjectId });
 
@@ -345,7 +356,6 @@ export const followUser = async (
       follow: populatedFollow,
     });
   } catch (error: unknown) {
-    // Обрабатываем дубль по уникальному индексу MongoDB
     if (
       typeof error === 'object' &&
       error !== null &&

@@ -30,6 +30,7 @@ interface UsePostCommentsOptions {
   ) => void;
   onError?: (message: string) => void;
   onCommentAdded?: () => void;
+  onCommentCreated?: (postId: string, createdComment: CommentItemData) => void;
 }
 
 export function usePostComments({
@@ -44,6 +45,7 @@ export function usePostComments({
   onPostLikeSync,
   onError,
   onCommentAdded,
+  onCommentCreated,
 }: UsePostCommentsOptions) {
   const [comments, setComments] = useState<CommentItemData[]>(initialComments);
   const [commentInput, setCommentInput] = useState("");
@@ -56,6 +58,7 @@ export function usePostComments({
   const mapCreatedCommentRef = useRef(mapCreatedComment);
   const onErrorRef = useRef(onError);
   const onCommentAddedRef = useRef(onCommentAdded);
+  const onCommentCreatedRef = useRef(onCommentCreated);
 
   useEffect(() => {
     onCommentsSyncRef.current = onCommentsSync;
@@ -63,12 +66,14 @@ export function usePostComments({
     mapCreatedCommentRef.current = mapCreatedComment;
     onErrorRef.current = onError;
     onCommentAddedRef.current = onCommentAdded;
+    onCommentCreatedRef.current = onCommentCreated;
   }, [
     onCommentsSync,
     onPostLikeSync,
     mapCreatedComment,
     onError,
     onCommentAdded,
+    onCommentCreated,
   ]);
 
   useEffect(() => {
@@ -77,15 +82,9 @@ export function usePostComments({
 
   const updateComments = useCallback(
     (updater: (prev: CommentItemData[]) => CommentItemData[]) => {
-      setComments((prev) => {
-        const next = updater(prev);
-        if (postId) {
-          onCommentsSyncRef.current?.(postId, next);
-        }
-        return next;
-      });
+      setComments((prev) => updater(prev));
     },
-    [postId],
+    [],
   );
 
   useEffect(() => {
@@ -261,6 +260,7 @@ export function usePostComments({
         updateComments((prev) =>
           prev.map((item) => (item.id === tempId ? saved : item)),
         );
+        onCommentCreatedRef.current?.(targetPostId, saved);
       }
     } catch (error) {
       console.error("Failed to create comment:", error);
@@ -270,7 +270,7 @@ export function usePostComments({
     }
   };
 
- const handleDeleteComment = useCallback(
+  const handleDeleteComment = useCallback(
     async (commentId: string) => {
       if (!commentId) return;
 
@@ -288,7 +288,9 @@ export function usePostComments({
         console.error("Failed to delete comment:", error);
         if (targetComment) {
           updateComments((prev) =>
-            prev.some((item) => item.id === commentId) ? prev : [...prev, targetComment],
+            prev.some((item) => item.id === commentId)
+              ? prev
+              : [...prev, targetComment],
           );
         }
         onErrorRef.current?.("Could not delete comment");
