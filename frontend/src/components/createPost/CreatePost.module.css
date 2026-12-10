@@ -1,0 +1,277 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(32px, 12vh, 128px);
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.modalCard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(953px, 88%);
+  aspect-ratio: 953 / 604;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+  overflow: visible;
+  background-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.modalTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary, #000000);
+}
+
+.closeBtn {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text-primary, #000000);
+  cursor: pointer;
+}
+
+.shareBtn {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0095f6;
+  cursor: pointer;
+}
+
+.shareBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.form {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.uploadPane {
+  display: flex;
+  flex: 1.65 1 0;
+  min-width: 0;
+  min-height: clamp(180px, 24vw, 480px);
+  border-right: 1px solid #dbdbdb;
+}
+
+.detailsPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.uploadArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.fileInput {
+  display: none;
+}
+
+.uploadPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.uploadIcon {
+  width: clamp(96px, 10.6vw, 154px);
+  height: auto;
+  display: block;
+}
+
+.uploadText {
+  font-size: clamp(12px, 0.97vw, 15px);
+  color: #737373;
+}
+
+.previewMedia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.authorRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.75vw, 14px);
+  padding: clamp(10px, 1.04vw, 18px) clamp(10px, 1.11vw, 20px);
+}
+
+.avatar,
+.avatarFallback {
+  flex: 0 0 auto;
+  width: clamp(24px, 1.94vw, 36px);
+  height: clamp(24px, 1.94vw, 36px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafafa;
+  border: 1px solid #dbdbdb;
+  font-size: clamp(10px, 0.75vw, 13px);
+  font-weight: 600;
+}
+
+.username {
+  min-width: 0;
+  font-size: clamp(12px, 0.97vw, 16px);
+  font-weight: 600;
+  color: var(--text-primary, #000000);
+  overflow-wrap: anywhere;
+}
+
+.captionSection {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 64%;
+  min-height: 0;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.detailsEmptySpace {
+  flex: 1 1 auto;
+}
+
+.captionBox {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-inline: clamp(10px, 1.11vw, 20px);
+  padding-bottom: 0;
+}
+
+.textarea {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: clamp(80px, 11vw, 220px);
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: clamp(12px, 0.97vw, 16px);
+  line-height: 1.4;
+  color: var(--text-primary, #000000);
+}
+
+.captionFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.counter {
+  font-size: clamp(10px, 0.83vw, 13px);
+  line-height: 1.25;
+  color: #c7c7c7;
+  white-space: nowrap;
+}
+
+.emojiWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.emojiBtn {
+  margin-bottom: 12px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.emojiIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.emojiModal {
+  position: absolute;
+  left: 0px;
+ 
+  bottom: calc(100% + 6px);
+  z-index: 960;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+
+@media (max-width: 640px) {
+  .body {
+    flex-direction: column;
+  }
+
+  .modalCard {
+  width: 92%;
+  aspect-ratio: auto;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+  .uploadPane {
+    flex: none;
+    min-height: clamp(150px, 44vw, 240px);
+    border-right: none;
+    border-bottom: 1px solid #dbdbdb;
+  }
+
+  .emojiModal {
+  width: min(300px, calc(100vw - 48px));
+}
+}
+

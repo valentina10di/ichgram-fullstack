@@ -1,0 +1,253 @@
+.exploreSection {
+  width: 100%;
+  margin-top: clamp(8px, 2.5vw, 41px);
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.exploreContainer {
+  width: min(100%, clamp(240px, 88vw, 1560px));
+  margin-inline: auto;
+  padding-top: clamp(12px, 3vw, 48px);
+  padding-inline: clamp(8px, 1.5vw, 24px);
+  padding-bottom: clamp(24px, 3vw, 48px);
+  box-sizing: border-box;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(3px, 0.4vw, 6px);
+  width: 100%;
+}
+
+.tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f2f2f2;
+  cursor: pointer;
+}
+
+.tileTallRight {
+  grid-column: 3;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.tileTallLeft {
+  grid-column: 1;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.tileTallRight .mediaImage,
+.tileTallLeft .mediaImage,
+.tileTallRight .videoBackdrop,
+.tileTallLeft .videoBackdrop,
+.tileTallRight .mediaVideo,
+.tileTallLeft .mediaVideo {
+  height: 100%;
+}
+
+.mediaImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.videoBackdrop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--backdrop-color, #141416);
+  background-image: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 255, 255, 0.14) 0%,
+    transparent 70%
+  );
+  
+}
+
+.videoBackdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--poster-bg, none);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.15);
+  filter: blur(20px) brightness(0.92);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.videoBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-family: var(--font-main, "Roboto", sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.mediaVideo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: transparent;
+  display: block;
+}
+
+
+.tileOverlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 100%);
+  opacity: 0;
+}
+
+.tile:hover .tileOverlay,
+.tile:focus-within .tileOverlay {
+  opacity: 1;
+}
+
+.authorName {
+  color: #ffffff;
+  font-family: var(--font-main, "Roboto", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.followBtn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #0095f6;
+  color: #ffffff;
+  font-family: var(--font-main, "Roboto", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.followBtn:hover {
+  background-color: #1877f2;
+}
+
+.followBtnSubscribed {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #000000;
+}
+
+.videoBlocked {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-main, "Roboto", sans-serif);
+  font-size: 12px;
+  color: #737373;
+  box-sizing: border-box;
+}
+
+.emptyState {
+  text-align: center;
+  font-family: var(--font-main, "Roboto", sans-serif);
+  font-size: 14px;
+  color: #737373;
+  margin: 24px 0;
+}
+
+@media (max-width: 767px) {
+  .exploreContainer {
+    width: 100%;
+    padding-inline: 6px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    grid-auto-flow: dense;
+    gap: 3px;
+  }
+
+  .tileTallRight {
+    grid-column: 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .tileTallLeft {
+    grid-column: 1;
+    grid-row: span 2;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .tileOverlay {
+    padding: 6px 8px;
+  }
+
+  .authorName {
+    font-size: 11px;
+  }
+
+  .followBtn {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .videoBadge {
+    top: 6px;
+    right: 6px;
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .exploreContainer {
+    width: min(100%, 1680px);
+  }
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,118 @@
+  .drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0; 
+  left: 0; 
+  width: clamp(190px, 34vw, 460px); 
+  max-width: 100%;
+  padding: clamp(14px, 1.67vw, 28px) clamp(10px, 1.67vw, 28px) clamp(16px, 1.74vw, 28px);
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-right: 1px solid #dbdbdb;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  box-shadow: 4px 0 24px 0 rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  font-family: var(--font-sans, "Roboto", sans-serif);
+  color: #000000;
+  z-index: 900;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(16px, 1.67vw, 28px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: #000000;
+}
+
+.sectionLabel {
+  margin: clamp(10px, 1.11vw, 20px) 0 0;
+  font-size: clamp(13px, 1.11vw, 18px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: #000000;
+}
+
+.list {
+  list-style: none;
+  margin: clamp(10px, 1.11vw, 20px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.11vw, 20px);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.9vw, 16px);
+  min-width: 0;
+}
+
+.avatar {
+  width: clamp(24px, 2.9vw, 52px);
+  height: clamp(24px, 2.9vw, 52px);
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.textBlock {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(10.5px, 0.97vw, 16px);
+  line-height: 1.28;
+  font-weight: 400;
+  color: #000000;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.textLine {
+  margin: 0;
+}
+
+.username {
+  font-weight: 600;
+  color: #000000;
+  margin-right: 4px;
+}
+
+.timeAgo {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 400;
+  color: #737373;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.postPreview {
+  width: clamp(24px, 2.9vw, 52px);
+  height: clamp(24px, 2.9vw, 52px);
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.readTag {
+  font-size: clamp(10px, 0.85vw, 13px);
+  font-weight: 400;
+ color: #5b9bd5;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+
+
+
+
+
+
+

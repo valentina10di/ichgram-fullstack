@@ -1,0 +1,255 @@
+.page {
+  width: 100%;
+  min-width: 0;
+  padding-inline: clamp(8px, 2vw, 32px);
+  padding-block: clamp(12px, 2vw, 32px);
+}
+
+.container {
+  width: 100%;
+  max-width: min(100%, clamp(276px, 42.36vw, 1220px));
+  margin: clamp(20px, 3.33vw, 96px) auto 0;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 clamp(24px, 3.055vw, 88px);
+  font-size: clamp(15px, 1.39vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #000000;
+  overflow-wrap: break-word;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.avatarCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 1.11vw, 24px);
+  width: 100%;
+  min-height: clamp(72px, 6.11vw, 132px);
+  padding: clamp(10px, 1.11vw, 16px) clamp(10px, 1.11vw, 24px);
+  background-color: #efefef;
+  border-radius: clamp(12px, 1.39vw, 28px);
+  min-width: 0;
+}
+
+.avatarLeft {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.11vw, 32px);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.avatarCircle {
+  flex: 0 0 auto;
+  width: clamp(40px, 3.89vw, 112px);
+  height: clamp(40px, 3.89vw, 112px);
+  border-radius: 50%;
+  background-color: #fafafa;
+  border: 1px solid #dbdbdb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  font-family: "Roboto", var(--font-main), sans-serif;
+  font-weight: 700;
+  font-size: clamp(11px, 1.11vw, 32px);
+  color: #000000;
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.28vw, 8px);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cardUsername {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(12px, 1.11vw, 16px);
+  line-height: 1.25;
+  color: #000000;
+  overflow-wrap: anywhere;
+}
+
+.cardHint {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(10px, 0.972vw, 14px);
+  line-height: 1.285;
+  color: #737373;
+  overflow-wrap: break-word;
+}
+
+.newPhotoBtn {
+  flex: 0 0 auto;
+  width: clamp(78px, 7.92vw, 228px);
+  height: clamp(26px, 2.22vw, 64px);
+  padding: 0 clamp(8px, 0.83vw, 24px);
+  background-color: #0095f6;
+  color: #ffffff;
+  font-family: "Roboto", var(--font-main), sans-serif;
+  font-size: clamp(10px, 0.972vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: clamp(6px, 0.56vw, 16px);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.newPhotoBtn:hover {
+  background-color: #1877f2;
+}
+
+.hiddenFileInput {
+  display: none;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(16px, 1.67vw, 48px);
+  max-width: clamp(276px, 42.36vw, 1220px);
+  width: 100%;
+  min-width: 0;
+}
+
+.fieldGroup:first-of-type {
+  margin-top: clamp(20px, 2.29vw, 66px);
+}
+
+.label {
+ margin-bottom: clamp(4px, 0.42vw, 12px);
+  font-weight: 600;
+  font-size: clamp(11px, 1.11vw, 16px);
+  line-height: 1.25;
+  color: #000000;
+}
+
+.input,
+.websiteInputWrapper {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dbdbdb;
+  border-radius: clamp(8px, 0.7vw, 20px);
+  background-color: #ffffff;
+  color: #000000;
+  font-size: clamp(11px, 0.972vw, 16px);
+  line-height: 1.285;
+  height: clamp(38px, 2.917vw, 84px);
+  padding: 0 clamp(12px, 1.11vw, 32px);
+}
+
+.websiteInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.56vw, 16px);
+}
+
+.websiteIcon {
+  flex: 0 0 auto;
+  width: clamp(14px, 1.11vw, 32px);
+  height: clamp(14px, 1.11vw, 32px);
+}
+
+.websiteInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0095f6;
+  font-family: inherit;
+  font-size: clamp(11px, 0.972vw, 16px);
+  line-height: 1.285;
+}
+
+.textareaWrapper {
+  position: relative;
+  min-width: 0;
+}
+
+.textarea {
+width: 100%;
+  min-width: 0;
+  height: clamp(56px, 4.305vw, 96px);
+  min-height: clamp(56px, 4.305vw, 96px);
+  max-height: clamp(110px, 15.28vw, 320px);
+  padding: clamp(2px, 0.21vw, 6px) clamp(54px, 4.17vw, 84px)
+    clamp(2px, 0.21vw, 6px) clamp(12px, 1.11vw, 24px);
+  border: 1px solid #dbdbdb;
+  border-radius: clamp(8px, 0.7vw, 20px);
+  background-color: #ffffff;
+  color: #000000;
+  font-family: inherit;
+  font-size: clamp(11px, 0.972vw, 16px);
+  line-height: 1.285;
+  resize: vertical;
+}
+
+.charCounter {
+  position: absolute;
+  right: clamp(8px, 0.83vw, 16px);
+  bottom: clamp(6px, 0.56vw, 8px);
+  font-size: clamp(9px, 0.76vw, 12px);
+  line-height: 1.45;
+  color: #737373;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.actions {
+  margin-top: clamp(24px, 4.65vw, 134px);
+  min-width: 0;
+}
+
+.saveBtn {
+  width: clamp(150px, 18.61vw, 536px);
+  height: clamp(30px, 2.22vw, 64px);
+  padding: 0 clamp(10px, 1.11vw, 32px);
+  font-size: clamp(11px, 0.972vw, 16px);
+  font-weight: 600;
+  line-height: 1.285;
+}
+
+@media (max-width: 480px) {
+  .avatarCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .newPhotoBtn {
+    width: 100%;
+  }
+
+  .saveBtn {
+    width: 100%;
+  }
+}

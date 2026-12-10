@@ -1,0 +1,31 @@
+.button {
+  width: 100%;
+  height: clamp(26px, 2.22vw, 64px);
+  padding: 0 clamp(8px, 0.85vw, 24px);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border: none;
+  border-radius: clamp(5px, 0.56vw, 16px);
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: clamp(10px, 0.97vw, 26px);
+  line-height: 1.2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.button:active:not(:disabled) {
+  opacity: 0.85;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,1163 @@
+.profilePage {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.profileContainer {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding: clamp(16px, 2vw, 38px) clamp(16px, 2.5vw, 48px) clamp(24px, 3vw, 48px);
+  min-width: 0;
+}
+
+
+.profileHeader {
+  width: min(100%, 935px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 6.5vw, 100px);
+  min-width: 0;
+  margin-bottom: clamp(24px, 5.4vw, 78px);
+}
+
+.avatarWrapper {
+  position: relative;
+  margin-left: clamp(0px, 1vw, 15px);
+  flex-shrink: 0;
+}
+
+.avatarRing {
+  width: clamp(64px, 10.5vw, 180px);
+  height: clamp(64px, 10.5vw, 180px);
+  padding: 3px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarRingActive {
+  background: linear-gradient(
+    45deg,
+    #feda75 0%,
+    #fa7e1e 25%,
+    #d62976 55%,
+    #962fbf 80%,
+    #4f5bd5 100%
+  );
+}
+
+.avatarRingSeen {
+  background-color: var(--color-border);
+}
+
+.avatarRingNone {
+  padding: 0;
+  background-color: transparent;
+}
+
+.avatarInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatarRingNone .avatarInner {
+  padding: 0;
+}
+
+.storyPlusBadge {
+  position: absolute;
+  right: clamp(2px, 0.5vw, 8px);
+  bottom: clamp(2px, 0.5vw, 8px);
+  width: clamp(20px, 2.2vw, 34px);
+  height: clamp(20px, 2.2vw, 34px);
+  border-radius: 50%;
+  border: 2px solid var(--color-bg);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-family: inherit;
+  font-size: clamp(13px, 1.4vw, 20px);
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatarLogoFallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #efefef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.avatarLogoTitle {
+  font-size: clamp(14px, 2.6vw, 42px);
+  font-weight: 800;
+  line-height: 1;
+  color: #111111;
+  letter-spacing: -1px;
+}
+
+.avatarLogoAccent {
+  color: #8ce000;
+}
+
+.avatarLogoSubtitle {
+  margin-top: 3px;
+  font-size: clamp(5px, 0.65vw, 10px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #333333;
+}
+
+.infoColumn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: clamp(10px, 1.4vw, 20px);
+}
+
+.topRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.5vw, 30px);
+  min-width: 0;
+}
+
+.username {
+  font-size: clamp(12px, 1.4vw, 22px);
+  font-weight: 400;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.7vw, 10px);
+  min-width: 0;
+}
+
+.actionButtons .compactBtn {
+  flex: 0 1 auto;
+  min-width: clamp(64px, 8vw, 104px);
+  height: clamp(26px, 2.2vw, 32px);
+  padding-inline: clamp(10px, 1.1vw, 16px);
+  border-radius: 8px;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.topRow:has(.editProfileBtn) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(6px, 1.2vw, 20px);
+  min-width: 0;
+}
+
+.topRow:has(.editProfileBtn) > :first-child {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editProfileBtn {
+  flex: 0 1 auto; 
+  min-width: 0;
+  width: clamp(64px, 11.7167vw, 168.72px); 
+  height: clamp(22px, 2.2222vw, 32px); 
+  padding-inline: clamp(6px, 1vw, 16px);
+  background-color: #efefef;
+  color: #000000;
+  border: none;
+  border-radius: clamp(6px, 0.55vw, 8px);
+  font-size: clamp(9px, 0.9vw, 13px); 
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.editProfileBtn:hover:not(:disabled) {
+  background-color: #dbdbdb;
+}
+
+.actionButtons .followBtn {
+  width: clamp(56px, 9.2vw, 132px);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.actionButtons .followBtn:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.actionButtons .followBtnActive {
+  background-color: #efefef;
+  color: var(--color-text-primary);
+}
+
+.actionButtons .followBtnActive:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.actionButtons .secondaryBtn {
+  width: clamp(68px, 13.2vw, 190px);
+  background-color: #efefef;
+  color: var(--color-text-primary);
+}
+
+.actionButtons .secondaryBtn:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.actionButtons .editProfileBtn {
+  flex: 0 0 auto; 
+  width: clamp(120px, 11.7vw, 168.72px); 
+  height: clamp(26px, 2.2vw, 32px); 
+  padding-inline: clamp(10px, 1.1vw, 16px);
+  background-color: #efefef;
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.actionButtons .editProfileBtn:hover:not(:disabled) {
+  background-color: #dbdbdb;
+}
+
+.statsRow {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: clamp(16px, 6.2vw, 100px);
+  row-gap: 6px;
+}
+
+.statItem {
+  font-size: clamp(12px, 1.1vw, 17px);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.statValue {
+  font-weight: 600;
+}
+
+.statLabel {
+  font-weight: 400;
+}
+
+.bioBlock {
+  width: 100%;
+  max-width: min(100%, clamp(320px, 38vw, 436px));
+  min-width: 0;
+}
+
+.bioText {
+  width: 100%;
+  font-size: clamp(10px, 1vw, 15px);
+  font-weight: 400;
+  line-height: clamp(16px, 1.35vw, 20px);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.moreBtn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: clamp(8px, 1vw, 15px);
+  cursor: pointer;
+}
+
+.moreBtn:hover {
+  color: var(--color-text-primary);
+}
+
+.websiteLink {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: #00376b;
+  font-size: clamp(8px, 1vw, 15px);
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.websiteLink:hover {
+  text-decoration: underline;
+}
+
+.websiteIcon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+
+.postsGrid {
+  width: min(100%, 935px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(3px, 0.4vw, 8px);
+}
+
+.postTile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f2f2f2;
+  cursor: pointer;
+}
+
+.postImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  padding: clamp(8px, 2vw, 32px);
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storyModalCard {
+  width: min(100%, 420px);
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.storyModalBody {
+  padding: 24px 16px;
+}
+
+.storyModalText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #262626;
+}
+
+.modalCard {
+  width: min(100%, 840px);
+  max-height: min(92vh, 720px);
+  background-color: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+}
+
+.modalMediaSide {
+  position: relative;
+  background-color: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.modalImageBg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.95);
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+.modalImage {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.modalImageBg {
+  display: none;
+}
+
+.modalDetailsSide {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background-color: #ffffff;
+}
+
+.modalHeader {
+  padding: clamp(10px, 1.2vw, 14px) clamp(12px, 1.5vw, 16px);
+  border-bottom: 1px solid #efefef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modalAuthor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.modalMiniAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #efefef;
+  font-size: 10px;
+  font-weight: 700;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalAuthorName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.modalDot {
+  color: #737373;
+}
+
+.modalFollowLink {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #0095f6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modalMoreBtn {
+  padding: 4px 8px;
+  border: none;
+  outline: none;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  color: #262626;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalMoreBtn:hover,
+.modalMoreBtn:focus-visible {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  opacity: 0.65;
+}
+
+.modalCommentsList {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(12px, 1.5vw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modalCommentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modalCommentAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.modalCommentBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.modalCommentText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: #000000;
+}
+
+.modalCommentAuthor {
+  font-weight: 600;
+}
+
+.modalMetaTime,
+.modalMetaRow {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #737373;
+}
+
+.modalFooter {
+  border-top: 1px solid #efefef;
+  padding: 10px clamp(12px, 1.5vw, 16px) 12px;
+}
+
+.modalActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modalIconBtn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #000000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalIconBtnLiked {
+  color: #ed4956;
+}
+
+.modalLikesCount {
+  margin-left: -10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.modalFooterDate {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #737373;
+}
+
+.modalCommentFormWrapper {
+  position: relative;
+}
+
+.emojiPickerPopover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 1300;
+  --epr-emoji-size: 24px;
+  --epr-emoji-padding: 4px;
+  --epr-category-navigation-button-size: 24px;
+  --epr-search-input-height: 32px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modalCommentLikeBtn {
+  padding: 0 4px 0 0;
+  margin-top: 2px;
+  border: none;
+  outline: none;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalCommentHeartIcon {
+  width: 13px;
+  height: 13px;
+  display: block;
+  transform: translateY(1.5px);
+}
+
+.deleteCommentIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1;
+  color: #8e8e8e;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.modalCommentRow:hover .deleteCommentIconBtn,
+.deleteCommentIconBtn:focus-visible {
+  opacity: 1;
+}
+
+.deleteCommentIconBtn:hover {
+  color: #ed4956;
+}
+
+.modalEmojiTriggerBtn {
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalEmojiIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.modalCommentForm {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #efefef;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modalCommentInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #000000;
+  background: transparent;
+}
+
+.modalSendBtn {
+  width: auto;
+  height: auto;
+  padding: 0 4px;
+  border-radius: 0;
+  background: transparent;
+  color: #0095f6;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.modalSendBtn:hover:not(:disabled) {
+  background: transparent;
+  opacity: 0.75;
+}
+
+.modalCharCounter {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #737373;
+  text-align: right;
+}
+
+.modalCharCounterWarn {
+  color: #ed4956;
+}
+
+.postActionsBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.postActionsModal {
+  width: min(100%, 400px);
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.postActionOption {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: none;
+  border-bottom: 1px solid #efefef;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.postActionOption:last-child {
+  border-bottom: none;
+}
+
+.postActionOption:hover {
+  background-color: #fafafa;
+}
+
+.postActionOptionDanger {
+  color: #ed4956;
+  font-weight: 700;
+}
+
+.postActionToast {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #262626;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 680px) {
+  .modalBackdrop {
+    padding: clamp(8px, 3vw, 16px);
+  }
+
+  .modalCard {
+    width: min(100%, clamp(240px, 92vw, 460px));
+    height: clamp(340px, 78vh, 520px);
+    max-height: 88vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .modalMediaSide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .modalImageBg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(18px) brightness(0.95);
+    transform: scale(1.12);
+    pointer-events: none;
+  }
+
+  .modalImage {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .modalDetailsSide {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .modalHeader {
+    padding: clamp(6px, 2vw, 10px) clamp(8px, 2.5vw, 14px);
+    gap: 6px;
+  }
+
+  .modalMiniAvatar,
+  .modalCommentAvatar {
+    width: clamp(20px, 6vw, 28px);
+    height: clamp(20px, 6vw, 28px);
+    font-size: clamp(7.5px, 2vw, 9.5px);
+  }
+
+  .modalAuthorName,
+  .modalFollowLink {
+    font-size: clamp(9.5px, 2.8vw, 13px);
+    line-height: 1.2;
+  }
+
+  .modalCloseBtn {
+    font-size: clamp(12px, 3.5vw, 15px);
+    padding: 2px 4px;
+  }
+
+  .modalCommentsList {
+    padding: clamp(6px, 2.2vw, 12px) clamp(8px, 2.5vw, 14px);
+    gap: clamp(6px, 2vw, 12px);
+  }
+
+  .modalCommentRow {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(6px, 2vw, 10px);
+  }
+
+  .modalCommentText,
+  .modalLikesCount,
+  .modalCommentInput,
+  .modalSendBtn {
+    font-size: clamp(9.5px, 2.8vw, 13px);
+    line-height: clamp(12px, 3.6vw, 16px);
+  }
+
+  .modalMetaTime,
+  .modalMetaRow,
+  .modalCharCounter,
+  .modalFooterDate {
+    font-size: clamp(8px, 2.4vw, 11px);
+    line-height: clamp(10px, 3vw, 14px);
+    margin-top: 2px;
+    gap: 6px;
+  }
+
+  .modalFooter {
+    padding: clamp(6px, 2vw, 10px) clamp(8px, 2.5vw, 14px);
+  }
+
+  .modalEmojiIcon {
+    width: clamp(14px, 4vw, 18px);
+    height: clamp(14px, 4vw, 18px);
+  }
+
+  .modalCommentForm {
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  .modalCommentLikeBtn {
+    padding: 0 2px 0 0;
+    margin-top: clamp(1px, 0.4vw, 2px);
+    width: clamp(16px, 4.5vw, 20px);
+    height: clamp(16px, 4.5vw, 20px);
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .modalCommentHeartIcon {
+    width: clamp(11px, 3.4vw, 13px);
+    height: clamp(11px, 3.4vw, 13px);
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .profileContainer {
+    padding: 12px 10px 20px;
+  }
+
+  .profileHeader {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      "avatar top"
+      "avatar stats"
+      "bio bio";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .avatarWrapper {
+    grid-area: avatar;
+    margin-left: 0;
+    align-self: center;
+  }
+
+  .avatarRing {
+    width: 56px;
+    height: 56px;
+  }
+
+  .storyPlusBadge {
+    width: 17px;
+    height: 17px;
+    font-size: 11px;
+    right: 0;
+    bottom: 0;
+  }
+
+  .infoColumn {
+    display: contents;
+  }
+
+  .topRow {
+    grid-area: top;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .username {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+
+  .actionButtons {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .actionButtons .compactBtn,
+  .actionButtons .followBtn,
+  .actionButtons .secondaryBtn {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    height: 22px;
+    padding-inline: 6px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+
+  .statsRow {
+    grid-area: stats;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    column-gap: 4px;
+    row-gap: 0;
+  }
+
+  .statItem {
+    font-size: 8px;
+    line-height: 1.15;
+  }
+
+  .bioBlock {
+    grid-area: bio;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 4px;
+  }
+
+  .bioText,
+  .moreBtn,
+  .websiteLink {
+    font-size: 10.5px;
+    line-height: 14px;
+  }
+
+  .postsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .emojiPickerPopover {
+    right: 0;
+    --epr-emoji-size: 22px;
+    --epr-emoji-padding: 4px;
+  }
+
+  .ownCommentRow {
+    transition: transform 0.15s ease;
+  }
+}
+
+
+@media (min-width: 1920px) {
+  .profileContainer {
+    padding-inline: 0;
+  }
+
+  .postsGrid {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(3px, 0.4vw, 12px);
+  }
+}
+
+@media (min-width: 1921px) {
+  .modalCard {
+    width: min(75vw, 1520px);
+    max-height: min(88vh, 1180px);
+  }
+
+  .modalHeader {
+    padding: 18px 22px;
+  }
+
+  .modalMiniAvatar,
+  .modalCommentAvatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .modalCommentsList {
+    padding: 20px 22px;
+    gap: 20px;
+  }
+
+  .modalFooter {
+    padding: 14px 22px 16px;
+  }
+
+  .modalAuthorName,
+  .modalFollowLink,
+  .modalCommentText,
+  .modalLikesCount,
+  .modalCommentInput,
+  .modalSendBtn {
+    font-size: clamp(15px, 0.72vw, 19px);
+    line-height: 1.4;
+  }
+
+  .modalMetaTime,
+  .modalMetaRow,
+  .modalCharCounter,
+  .modalFooterDate {
+    font-size: clamp(13px, 0.6vw, 16px);
+  }
+}
+
+@media (max-width: 1060px) {
+  .statsRow {
+    column-gap: clamp(10px, 3vw, 24px);
+    row-gap: 6px;
+  }
+}
+
+@media (max-width: 850px) {
+  .statsRow {
+    column-gap: clamp(10px, 2.2vw, 24px);
+    row-gap: 6px;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1500px) {
+  .statsRow { column-gap: clamp(24px, 4vw, 86px); }
+}
+
+@media (min-width: 1200px) {
+  .statItem {
+    font-size: clamp(15px, 1vw, 17px);
+  }
+
+  .bioText,
+  .moreBtn,
+  .websiteLink {
+    font-size: clamp(14px, 0.9vw, 15px);
+    line-height: 20px;
+  }
+}
+

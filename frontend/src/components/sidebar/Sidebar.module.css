@@ -1,0 +1,225 @@
+.sidebar {
+  width: clamp(52px, 17.01vw, 280px);
+  min-height: 100vh;
+  background-color: var(--bg-surface, #ffffff);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: width 0.25s ease;
+  position: relative;
+}
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: calc(100% - clamp(90px, 11vw, 158px));
+  background-color: #dbdbdb;
+  pointer-events: none;
+}
+
+.inner {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  min-height: 100vh;
+  padding:
+    clamp(16px, 1.94vw, 36px)
+    clamp(6px, 0.83vw, 20px)
+    clamp(24px, 15.35vw, 240px)
+    clamp(6px, 0.83vw, 20px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  transition: padding 0.25s ease;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-left: clamp(0px, 0.83vw, 14px);
+  text-decoration: none;
+  transition: margin 0.25s ease;
+}
+
+.logo {
+  display: block;
+  width: clamp(36px, 6.74vw, 116px);
+  height: auto;
+  aspect-ratio: 97 / 54.56;
+  object-fit: contain;
+  transition: width 0.25s ease;
+}
+
+.nav {
+  margin-top: clamp(16px, 1.94vw, 34px);
+  display: flex;
+  flex-direction: column;
+}
+
+.primaryList {
+  list-style: none;
+  margin: 0;
+  padding: 0 clamp(0px, 0.83vw, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.78vw, 44px);
+  transition: gap 0.25s ease, padding 0.25s ease;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: clamp(0px, 1.11vw, 18px);
+  width: 100%;
+  color: var(--text-primary, #000000);
+  text-decoration: none;
+  font-family: var(--font-sans, 'Roboto', sans-serif);
+  font-size: clamp(14px, 1.11vw, 18px);
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  box-sizing: border-box;
+  transition:
+    opacity 0.2s ease,
+    gap 0.25s ease,
+    font-size 0.25s ease;
+}
+
+.itemButton {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.item:hover {
+  opacity: 0.75;
+}
+
+.itemActive .label {
+  font-weight: 500;
+}
+
+.profileItem.itemActive .label {
+  font-weight: 700;
+}
+
+.icon {
+  width: clamp(16px, 1.67vw, 28px);
+  height: clamp(16px, 1.67vw, 28px);
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+
+.profileIcon {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.label {
+  display: inline-block;
+  max-width: 180px;
+  opacity: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    max-width 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.profileSlot {
+  margin-top: clamp(20px, 4.17vw, 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(12px, 1.5vw, 20px);
+  transition: margin-top 0.25s ease, gap 0.25s ease;
+}
+
+.profileItem,
+.logoutButton {
+  width: 100%;
+  max-width: 220px;
+  height: clamp(34px, 3.33vw, 54px);
+  padding: 0 clamp(0px, 0.83vw, 14px);
+  box-sizing: border-box;
+  border-radius: 12px;
+  transition: height 0.25s ease, padding 0.25s ease;
+}
+
+.createActive .label {
+  font-weight: 700;
+  color: #000000;
+}
+
+.createIconActive {
+  filter: contrast(1.45) brightness(0.7);
+  transform: scale(1.06);
+}
+
+.badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #0095f6;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 600;
+  text-align: center;
+  flex-shrink: 0;
+ 
+}
+
+@media (max-width: 768px) {
+  .label {
+    max-width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .logoLink {
+    margin-left: 0;
+    align-self: center;
+  }
+
+  .primaryList {
+    padding: 0;
+    align-items: center;
+  }
+
+  .item {
+    gap: 0;
+    justify-content: center;
+  }
+
+  .profileSlot {
+    align-items: center;
+  }
+
+  .profileItem,
+  .logoutButton {
+    padding: 0;
+    height: auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .readTag {
+    display: block;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 2px;
+  }
+}
+

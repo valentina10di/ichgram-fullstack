@@ -1,0 +1,1190 @@
+.wrapper {
+  display: flex;
+  width: 100%;
+  max-width: calc(var(--container-max-4k) - var(--sidebar-width));
+  min-width: 0;
+  min-height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-main);
+}
+
+.listPane {
+  width: clamp(240px, 30vw, 397px);
+  flex-shrink: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.listHeader {
+  padding: 35px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.accountTitle {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: clamp(15px, 4.8vw, 20px);
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerActions {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.moreOptionsBtn {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  font-family: var(--font-main);
+  font-size: clamp(12px, 3.5vw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.moreOptionsBtn:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.optionsPopover {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  min-width: 156px;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 10;
+}
+
+.optionsMenuItem {
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.optionsMenuItem:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.optionsMenuDanger {
+  color: var(--color-error);
+}
+
+.filterTabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 0 24px;
+}
+
+.filterTab {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.filterTabActive {
+  border-color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.roomCreator {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 24px;
+}
+
+.roomNameInput {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  font-family: var(--font-main);
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.roomCreateBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.roomCreateBtn:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.threadList {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.threadItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.threadRow {
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 16px 8px 24px;
+  border: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.threadRowSelected {
+  background-color: var(--color-bg-secondary);
+}
+
+.listAvatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.threadInfo {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.threadName {
+  font-family: var(--font-main);
+  font-size: clamp(12px, 3.5vw, 14px);
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.threadMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: clamp(10px, 3vw, 12px);
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
+.threadPreviewText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.threadDate {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chatPane {
+  flex: 1 1 auto;
+  max-width: 798px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  padding-bottom: 60px;
+}
+
+.chatHeader {
+  padding: 15px 24px 16px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chatHeaderMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.headerAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.headerName {
+  font-family: var(--font-main);
+  font-size: clamp(13px, 4vw, 16px);
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scrollArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.profileCard {
+  padding: 50px 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heroAvatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.heroName {
+  margin: 17px 0 0;
+  font-family: var(--font-main);
+  font-size: clamp(14px, 4.5vw, 19px);
+  font-weight: 600;
+  line-height: 25px;
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+}
+
+.heroSubline {
+  margin: 6px 0 0;
+  font-family: var(--font-main);
+  font-size: clamp(12px, 3.6vw, 14px);
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
+.profileBtn {
+  margin-top: 17px;
+  width: 173px;
+  max-width: 100%;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-bg-secondary);
+  font-family: var(--font-main);
+  font-size: clamp(12px, 3.6vw, 14px);
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.dateCaption {
+  margin-top: 48px;
+  font-family: 'Inter', var(--font-main);
+  font-size: clamp(10px, 3vw, 12px);
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+
+.messagesStream {
+  margin-top: auto;
+  padding: 48px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.messageLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.messageLineIncoming {
+  justify-content: flex-start;
+}
+
+.messageLineOutgoing {
+  justify-content: flex-end;
+}
+
+.miniAvatarIncoming,
+.miniAvatarOutgoing {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.messageColumn {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100% - 38px);
+  min-width: 0;
+}
+
+.messageLineIncoming .messageColumn {
+  align-items: flex-start;
+}
+
+.messageLineOutgoing .messageColumn {
+  align-items: flex-end;
+}
+
+.bubbleSurface {
+  position: relative;
+  width: 397px;
+  max-width: 100%;
+}
+
+.bubbleIncoming,
+.bubbleOutgoing,
+.bubbleEditing {
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 18px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.bubbleIncoming {
+  border-radius: 15px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.bubbleOutgoing {
+  border-radius: 15px;
+  background-color: #4d00ff;
+  color: var(--color-bg);
+  cursor: pointer;
+}
+
+.bubbleEditing {
+  border-radius: 18px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.bubbleHasReactions {
+  padding-bottom: 24px;
+}
+
+.bubbleText {
+  margin: 0;
+}
+
+.editedTag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  opacity: 0.75;
+}
+
+.editBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editInput {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.editActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.editSaveBtn,
+.editCancelBtn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editSaveBtn {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.editSaveBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.editCancelBtn {
+  background-color: #e5e7eb;
+  color: var(--color-text-primary);
+}
+
+.reactionsRow {
+  position: absolute;
+  right: 12px;
+  bottom: -10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  z-index: 2;
+}
+
+.reactionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  line-height: 15px;
+  cursor: pointer;
+}
+
+.reactionBadgeActive {
+  border-color: var(--color-accent);
+  background-color: #f0f8ff;
+}
+
+.messageToolbar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.messageLineIncoming .messageToolbar {
+  justify-content: flex-start;
+}
+
+.messageLineOutgoing .messageToolbar {
+  justify-content: flex-end;
+}
+
+@media (hover: hover) {
+  .bubbleSurface:hover + .messageToolbar,
+  .messageToolbar:hover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.messageLineActive .messageToolbar {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.quickReactionsGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+}
+
+.quickReactionBtn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.quickReactionBtn:hover {
+  background-color: var(--color-bg-secondary);
+  transform: scale(1.12);
+}
+
+.actionChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.actionChip:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+}
+
+.reactionChipIcon {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.deleteChip:hover {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.inlineEmojiPopover,
+.composerEmojiPopover {
+  margin-top: 8px;
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.inlineEmojiPopover :global(.EmojiPickerReact),
+.composerEmojiPopover :global(.EmojiPickerReact) {
+  --epr-emoji-size: 20px;
+  --epr-emoji-gap: 4px;
+  --epr-category-label-height: 26px;
+}
+
+.composerEmojiPopover {
+  margin-top: 0;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.inputBar {
+  padding: 23px 21px 25px 18px;
+}
+
+.inputFieldWrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 759px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background-color: var(--color-bg);
+  padding: 0 8px 0 12px;
+  gap: 6px;
+}
+
+.inputFieldWrap:focus-within {
+  border-color: var(--color-text-secondary);
+}
+
+.emojiTriggerBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.emojiTriggerBtn:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.smileIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.messageInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: clamp(12px, 3.8vw, 15px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+}
+
+.messageInput::placeholder {
+  font-family: var(--font-main);
+  font-size: clamp(12px, 3.8vw, 15px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-text-secondary);
+}
+
+.sendButton {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  background-color: var(--color-bg-secondary);
+}
+
+.sendButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sendIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  filter: invert(41%) sepia(96%) saturate(2234%) hue-rotate(179deg) brightness(99%) contrast(102%);
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 1920px) {
+  .wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .listPane {
+    width: 420px;
+  }
+
+  .chatPane {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    padding: 36px 40px;
+  }
+
+  .messagesStream,
+  .inputBar {
+    padding-left: 150px;
+    padding-right: 100px;
+  }
+
+  .bubbleSurface {
+    width: 420px;
+    max-width: 100%;
+  }
+
+  .inputFieldWrap {
+    width: 100%;
+    max-width: 820px;
+    height: 60px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 2200px) {
+  .listPane {
+    width: 460px;
+  }
+
+  .chatPane {
+    padding: 40px 48px;
+  }
+
+  .chatHeader,
+  .messagesStream {
+    padding-left: 120px;
+    padding-right: 120px;
+  }
+
+  .inputBar {
+    padding: 16px 24px 0;
+    margin-bottom: 40px;
+  }
+
+  .bubbleSurface {
+    width: 460px;
+    max-width: 100%;
+  }
+
+  .inputFieldWrap {
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .listPane {
+    width: clamp(190px, 31vw, 320px);
+    flex-shrink: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .listHeader {
+    padding: clamp(16px, 2.5vw, 32px) clamp(10px, 2vw, 24px) 0;
+  }
+
+  .accountTitle {
+    font-size: clamp(13px, 1.8vw, 18px);
+    line-height: clamp(18px, 2.4vw, 24px);
+  }
+
+  .filterTabs {
+    padding: 0 clamp(10px, 2vw, 24px);
+    gap: clamp(4px, 0.8vw, 6px);
+  }
+
+  .filterTab {
+    padding: clamp(3px, 0.5vw, 4px) clamp(7px, 1vw, 10px);
+    font-size: clamp(10px, 1.2vw, 12px);
+  }
+
+  .roomCreator {
+    padding: 0 clamp(10px, 2vw, 24px);
+    gap: clamp(4px, 0.8vw, 8px);
+  }
+
+  .roomNameInput {
+    padding: clamp(4px, 0.7vw, 6px) clamp(7px, 1vw, 10px);
+    font-size: clamp(11px, 1.3vw, 13px);
+  }
+
+  .roomCreateBtn {
+    padding: clamp(4px, 0.7vw, 6px) clamp(8px, 1.2vw, 12px);
+    font-size: clamp(10px, 1.2vw, 12px);
+  }
+
+  .threadList {
+    margin-top: clamp(10px, 2vw, 20px);
+  }
+
+  .threadRow {
+    min-height: clamp(52px, 7vw, 72px);
+    padding: clamp(6px, 1vw, 8px) clamp(8px, 1.5vw, 16px) clamp(6px, 1vw, 8px) clamp(10px, 2vw, 24px);
+    gap: clamp(6px, 1.2vw, 12px);
+  }
+
+  .listAvatar {
+    width: clamp(34px, 5.2vw, 52px);
+    height: clamp(34px, 5.2vw, 52px);
+  }
+
+  .threadInfo {
+    gap: clamp(3px, 0.7vw, 7px);
+  }
+
+  .threadName {
+    font-size: clamp(11px, 1.4vw, 14px);
+    line-height: clamp(14px, 1.8vw, 18px);
+  }
+
+  .threadMeta {
+    font-size: clamp(9px, 1.2vw, 12px);
+    line-height: clamp(12px, 1.6vw, 16px);
+    gap: clamp(3px, 0.6vw, 6px);
+  }
+
+  .chatPane {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    padding: clamp(12px, 2vw, 20px);
+    padding-bottom: clamp(28px, 5vw, 60px);
+  }
+
+  .chatHeader {
+    padding: clamp(10px, 1.6vw, 15px) clamp(12px, 2.2vw, 24px) clamp(10px, 1.6vw, 16px);
+    gap: clamp(8px, 1.2vw, 12px);
+  }
+
+  .headerAvatar {
+    width: clamp(32px, 4.4vw, 44px);
+    height: clamp(32px, 4.4vw, 44px);
+  }
+
+  .headerName {
+    font-size: clamp(12px, 1.6vw, 16px);
+    line-height: clamp(16px, 2vw, 20px);
+  }
+
+  .profileCard {
+    padding: clamp(18px, 3.6vw, 36px) clamp(12px, 2.2vw, 24px) 0;
+  }
+
+  .heroAvatar {
+    width: clamp(56px, 9.4vw, 96px);
+    height: clamp(56px, 9.4vw, 96px);
+  }
+
+  .heroName {
+    margin-top: clamp(10px, 1.7vw, 17px);
+    font-size: clamp(13px, 1.9vw, 19px);
+    line-height: clamp(18px, 2.5vw, 25px);
+  }
+
+  .heroSubline {
+    font-size: clamp(10px, 1.4vw, 14px);
+    line-height: clamp(14px, 1.8vw, 18px);
+  }
+
+  .profileBtn {
+    margin-top: clamp(10px, 1.7vw, 17px);
+    width: clamp(120px, 17vw, 173px);
+    height: clamp(26px, 3.2vw, 32px);
+    font-size: clamp(10px, 1.4vw, 14px);
+  }
+
+  .dateCaption {
+    margin-top: clamp(20px, 4.5vw, 44px);
+    font-size: clamp(9px, 1.2vw, 12px);
+  }
+
+  .messagesStream {
+    padding: clamp(18px, 4vw, 40px) clamp(12px, 2.2vw, 24px) clamp(14px, 2.4vw, 24px);
+    gap: clamp(10px, 2vw, 20px);
+  }
+
+  .miniAvatarIncoming,
+  .miniAvatarOutgoing {
+    width: clamp(22px, 2.8vw, 28px);
+    height: clamp(22px, 2.8vw, 28px);
+  }
+
+  .bubbleSurface {
+    width: clamp(180px, 38vw, 397px);
+  }
+
+  .bubbleIncoming,
+  .bubbleOutgoing,
+  .bubbleEditing {
+    min-height: clamp(40px, 7vw, 72px);
+    padding: clamp(8px, 1.4vw, 14px) clamp(10px, 1.8vw, 18px);
+    font-size: clamp(11px, 1.4vw, 14px);
+    line-height: clamp(15px, 1.8vw, 18px);
+  }
+
+  .inputBar {
+    padding: clamp(12px, 2vw, 20px);
+  }
+
+  .inputFieldWrap {
+    max-width: 100%;
+    height: clamp(36px, 4.4vw, 44px);
+    padding: 0 clamp(6px, 0.8vw, 8px) 0 clamp(8px, 1.2vw, 12px);
+  }
+
+  .messageInput,
+  .messageInput::placeholder {
+    font-size: clamp(11px, 1.5vw, 15px);
+  }
+}
+
+
+@media (max-width: 560px) {
+  .wrapper {
+    flex-direction: column;
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .listPane {
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .listHeader {
+    padding: 10px 6px 0;
+  }
+
+  .accountTitle {
+    font-size: clamp(12px, 4vw, 15px);
+  }
+
+  .filterTabs {
+    padding: 0 12px;
+  }
+
+  .roomCreator {
+    padding: 0 4px;
+  }
+
+  .threadList {
+    margin-top: 4px;
+  }
+
+  .threadRow {
+    min-height: 48px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .listAvatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .threadName {
+    font-size: clamp(10px, 3.2vw, 12px);
+    line-height: 15px;
+  }
+
+  .threadMeta {
+    font-size: clamp(9px, 2.8vw, 11px);
+    line-height: 14px;
+  }
+
+.chatPane {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 2px 12px 0;
+  }
+
+  .chatHeader {
+    display: none;
+  }
+
+  .headerAvatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .headerName {
+    font-size: clamp(11px, 3.6vw, 13px);
+    margin-top: 4px;
+  }
+
+  .profileBtn{
+    margin-top: 4px;
+  }
+
+  .heroSubline{
+    margin-top: 4px;
+  }
+
+  .scrollArea {
+    flex: 0 0 auto;
+  }
+
+  .profileCard {
+    padding: 8px 12px 0;
+  }
+
+  .heroAvatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .heroName {
+    margin-top: 8px;
+    font-size: clamp(11px, 3.8vw, 14px);
+    line-height: 18px;
+  }
+
+  .heroSubline,
+  .profileBtn {
+    font-size: clamp(9px, 3vw, 12px);
+  }
+
+  .dateCaption {
+    margin-top: 12px;
+    margin-bottom: 18px;
+    font-size: clamp(9px, 2.8vw, 11px);
+  }
+
+  .messagesStream {
+    margin-top: 0;
+    padding: 8px 10px 14px;
+    gap: 20px;
+  }
+
+  .messageColumn {
+    height: auto;
+  }
+
+  .bubbleSurface {
+    width: clamp(140px, 55vw, 240px);
+  }
+
+  .bubbleIncoming,
+  .bubbleOutgoing,
+  .bubbleEditing {
+    min-height: 30px;
+    padding: clamp(6px, 2vw, 10px) clamp(8px, 2.5vw, 14px);
+    border-radius: clamp(8px, 2.5vw, 11px);
+    font-size: clamp(10px, 3.2vw, 12px);
+    line-height: 15px;
+    
+  }
+
+  .bubbleHasReactions {
+    padding-bottom: 22px;
+  }
+
+  .messageToolbar {
+    margin-top: 4px;
+  }
+
+  .messageLine:not(.messageLineActive) .messageToolbar {
+    display: none;
+  }
+
+  
+  .inputBar {
+    padding: 20px 12px 40px;
+    margin-bottom: 0;
+  }
+
+  .inputFieldWrap {
+    max-width: 100%;
+    height: 40px;
+    padding-left: 10px;
+    padding-right: 6px;
+    border-radius: clamp(8px, 2.5vw, 11px);
+  }
+
+  .messageInput,
+  .messageInput::placeholder {
+    font-size: clamp(10px, 3.2vw, 12px);
+    line-height: 15px;
+  }
+}
+

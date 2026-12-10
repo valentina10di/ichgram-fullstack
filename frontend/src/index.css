@@ -1,0 +1,45 @@
+:root {
+  /* Шрифт и палитра макета */
+  --font-main: 'Roboto', sans-serif;
+  --color-canvas: #f2f3f5;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-bg-secondary: #fafafa;
+  --color-text-primary: #000000;
+  --color-text-secondary: #737373;
+  --color-border: #dbdbdb;
+  --color-accent: #0095f6;
+  --color-accent-hover: #1877f2;
+  --color-error: #ed4956;
+
+  /* Размеры сетки */
+  --sidebar-width: 245px;
+  --sidebar-width-compact: 72px;
+  --container-max-4k: 1920px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 300px;
+  overflow-x: hidden;
+  font-family: var(--font-main);
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-main);
+}
